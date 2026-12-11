@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Dynamic from "./pages/Dynamic";
 import Id from "./pages/Id";
 import ProductsPage from "./pages/Products";
+import ProductDetailsPage from "./pages/ProductDetails";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/contact-2" element={<Contact2 />} />
         <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:id" element={<ProductDetailsPage />} />
         <Route path="/dynamic" element={<Dynamic />}>
           <Route path=":id" element={<Id />} />
         </Route>

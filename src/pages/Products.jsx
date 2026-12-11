@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router";
 
 const ProductsPage = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -24,6 +27,10 @@ const ProductsPage = () => {
     fetchProducts();
   }, []);
 
+  const handleProductClick = (productId) => {
+    navigate(`/products/${productId}`);
+  };
+
   return (
     <div>
       <h2>Products</h2>
@@ -36,12 +43,16 @@ const ProductsPage = () => {
         }}
       >
         {loading ? (
-          <p>Loading products...</p>
+          <p className="text-center text-[lg]">Loading products...</p>
         ) : error ? (
           <p>{error}</p>
         ) : products.length > 0 ? (
           products.map((product) => (
-            <div key={product.id} style={{ border: "1px solid #ccc", padding: "10px" }}>
+            <div
+              key={product.id}
+              style={{ border: "1px solid #ccc", padding: "10px", cursor: "pointer" }}
+              onClick={() => handleProductClick(product.id)}
+            >
               <div
                 style={{
                   display: "flex",

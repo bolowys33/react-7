@@ -1,0 +1,17 @@
+.primaryBtn {
+    color: white;
+    background-color: #007bff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.secondaryBtn {
+    color: #007bff;
+    background-color: white;
+    border: 2px solid #007bff;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
